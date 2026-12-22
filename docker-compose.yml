@@ -1,0 +1,22 @@
+
+services:
+  db:
+    image: postgres:16
+    container_name: seatlock-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: seatlock
+      POSTGRES_USER: seatlock_user
+      POSTGRES_PASSWORD: seatlock_dev_password
+    ports:
+      - "5432:5432"
+    volumes:
+      - seatlock_postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U seatlock_user -d seatlock"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  seatlock_postgres_data:
